@@ -1,8 +1,6 @@
-use std::string;
-
 use anyhow::{anyhow, Result};
 use id3::frame::{SynchronisedLyrics, SynchronisedLyricsType, TimestampFormat};
-use id3::{frame, Tag as Id3Tag, TagLike}; // Renamed to avoid collision with lofty::Tag
+use id3::{Tag as Id3Tag, TagLike}; // Renamed to avoid collision with lofty::Tag
 use lofty::{
     config::WriteOptions,
     file::{AudioFile, TaggedFile, TaggedFileExt},
@@ -144,9 +142,7 @@ pub fn write_metadata(file: String, metadata: Metadata) -> Result<()> {
         ));
     }
 
-    if let Some(syncedLyrics) = metadata.synced_lyrics {
-        set_synced_lyrics(file, syncedLyrics);
-    }
+    set_synced_lyrics(file.clone(), metadata.synced_lyrics);
 
     tag.save_to_path(&file, WriteOptions::default())?;
     Ok(())
